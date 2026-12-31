@@ -13,31 +13,14 @@ local wallpaper_dir = "~/Wallpapers"
 
 hl.on("hyprland.start", function ()
   hl.exec_cmd("udiskie &")
-  hl.exec_cmd("fcitx5")
-  hl.exec_cmd("waybar")
-  hl.exec_cmd("dunst")
-  hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-  hl.exec_cmd("wl-paste --type text --watch cliphist store")
-  hl.exec_cmd("wl-paste --type image --watch cliphist store")
-  hl.exec_cmd("pypr")
-  hl.exec_cmd([[
-    mkdir -p "$HOME/.cache"
-    WALLPAPER_STATE="$HOME/.cache/current-wallpaper"
-    WALLPAPER=""
-
-    if [ -f "$WALLPAPER_STATE" ]; then
-      WALLPAPER="$(cat "$WALLPAPER_STATE")"
-    fi
-
-    if [ -z "$WALLPAPER" ] || [ ! -f "$WALLPAPER" ]; then
-      WALLPAPER="$(find "$HOME/Wallpapers" -type f | shuf -n 1)"
-    fi
-
-    if [ -n "$WALLPAPER" ] && [ -f "$WALLPAPER" ]; then
-      printf '%s\n' "$WALLPAPER" > "$WALLPAPER_STATE"
-      swaybg -i "$WALLPAPER" -m fill &
-    fi
-  ]])
+  hl.exec_cmd("fcitx5 &")
+  hl.exec_cmd("waybar &")
+  hl.exec_cmd("dunst &")
+  hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &")
+  hl.exec_cmd("wl-paste --type text --watch cliphist store &")
+  hl.exec_cmd("wl-paste --type image --watch cliphist store &")
+  hl.exec_cmd("pypr &")
+  hl.exec_cmd("set-wallpaper --backend wayland --restore")
 end)
 
 hl.env("XCURSOR_SIZE", "24")
@@ -162,16 +145,7 @@ hl.bind(main_mod .. " + P", hl.dsp.exec_cmd('grim -g "$(slurp)"'))
 hl.bind(main_mod .. " + SHIFT + P", hl.dsp.exec_cmd("grim"))
 hl.bind(main_mod .. " + A", hl.dsp.exec_cmd("pypr toggle term"))
 
-hl.bind(main_mod .. " + N", hl.dsp.exec_cmd([[
-  WALLPAPER="$(find "$HOME/Wallpapers" -type f | shuf -n 1)"
-
-  if [ -n "$WALLPAPER" ] && [ -f "$WALLPAPER" ]; then
-    mkdir -p "$HOME/.cache"
-    printf '%s\n' "$WALLPAPER" > "$HOME/.cache/current-wallpaper"
-    pkill -x .swaybg-wrapped # in nixos, swaybg is wrapped
-    swaybg -i "$WALLPAPER" -m fill &
-  fi
-]]))
+hl.bind(main_mod .. " + N", hl.dsp.exec_cmd("set-wallpaper --backend wayland --pick"))
 
 local dropterm = "^(kitty-dropterm)$"
 hl.window_rule({
