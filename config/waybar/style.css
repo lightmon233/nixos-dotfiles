@@ -35,6 +35,7 @@ window#waybar.hidden {
   border-radius: 4px;
   background: transparent;
   color: @foreground;
+  font-weight: bold;
   text-shadow: 0 0 2px @background;
 }
 
@@ -80,11 +81,13 @@ window#waybar.hidden {
 /* 左侧 Logo 与音频可视化 */
 #custom-logo {
   padding: 0 7px;
-  margin-left: 5px;
+  margin-left: 8px;
+  margin-right: 8px;
   font-size: 15px;
   border-radius: 8px 0 0 8px;
   color: @color4;
-  text-shadow: 0 0 5px @color4;
+  font-weight: bold;
+  text-shadow: 0 0 10px @color;
 }
 
 #custom-cava-internal {
@@ -112,8 +115,14 @@ window#waybar.hidden {
 #pulseaudio,
 #network {
   background-color: @color2;
-  color: @color0;
+  color: #ffffff;
+  /* font-weight: bold; */
+  /* text-shadow: 0 0 1px rgba(255, 255, 255, 0.4); */
   box-shadow: 0 0 3px @background-color;
+}
+
+#battery {
+  margin-right: 16px;
 }
 
 #network {
@@ -150,6 +159,7 @@ window#waybar.hidden {
   border-radius: 50%;
   background-color: @background;
   color: @foreground;
+  font-weight: bold;
   box-shadow: 0 0 3px @background-color;
 }
 

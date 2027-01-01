@@ -85,15 +85,16 @@
         "format-muted": "󰝟",
         "format-icons": {
             "headphone": "",
-            "default": ["󰖀","󰕾",""]
+            "default": ["󰕿","󰖀","󰕾"]
         },
         "on-click": "pamixer -t",
         "scroll-step": 1
     },
     "custom/logo": {
-        "format": "  ",
+        "format": "",
         "tooltip": false,
-        "on-click": "rofi -modi drun,run -show drun"
+        // "on-click": "rofi -modi drun,run -show drun"
+        "on-click": "wlogout"
     },
     "battery": {
         "format": "{capacity}% {icon}",
@@ -131,11 +132,11 @@
         },
         "tooltip": false
     },
-    "custom/power": {
-        "format": "󰤆",
-        "tooltip": false,
-        "on-click": "wlogout"
-    },
+    // "custom/power": {
+    //     "format": "󰐥",
+    //     "tooltip": false,
+    //     "on-click": "wlogout"
+    // },
     "custom/cava-internal": {
         "exec": "~/.config/waybar/cava-internal.sh",
         "tooltip": false
