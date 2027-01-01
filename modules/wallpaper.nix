@@ -108,11 +108,12 @@ let
         pkill -x .swaybg-wrapped 2>/dev/null || true
         swaybg -i "$WALLPAPER" -m fill >/dev/null 2>&1 &
 
+        # Waybar 由 Hyprland 管理，这里只负责重新加载
         if [ -f "$WAL_CSS" ]; then
-          if pgrep -x waybar >/dev/null 2>&1 || pgrep -x .waybar-wrapped >/dev/null 2>&1; then
-            pkill -USR2 -x waybar 2>/dev/null || pkill -USR2 -x .waybar-wrapped 2>/dev/null || true
-          else
-            waybar >/dev/null 2>&1 &
+          if pgrep -x waybar >/dev/null 2>&1; then
+            pkill -USR2 -x waybar
+          elif pgrep -x .waybar-wrapped >/dev/null 2>&1; then
+            pkill -USR2 -x .waybar-wrapped
           fi
         fi
       fi
