@@ -34,13 +34,13 @@ window#waybar.hidden {
   margin: 6px 3px;
   border-radius: 4px;
   background: transparent;
-  color: @foreground;
-  font-weight: bold;
+  color: #ffffff;
+  /* font-weight: bold; */
   text-shadow: 0 0 2px @background;
 }
 
 #workspaces button.active {
-  color: @foreground;
+  color: #ffffff;
   background-color: @color2;
   text-shadow: inherit;
   /* 原文为 @background-color（非 pywal 变量），GTK3 中无效；若需生效可改为 @background */
